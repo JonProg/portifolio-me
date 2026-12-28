@@ -1,0 +1,301 @@
+/* 01. Design tokens */
+:root {
+  color-scheme: dark;
+  --bg: #000d01; --card: #1a211b; --line: #2f3a31;
+  --text: #fff; --muted: #a7a7a7; --green: #098e16; --accent: #2fd047;
+  --font-body: 'Ubuntu', Arial, sans-serif;
+  --font-heading: 'EB Garamond', Georgia, serif;
+  --radius: 7px; --gap: 12px;
+}
+:root.light {
+  color-scheme: light;
+  --bg: #f4f8f4; --card: #fff; --line: #d5e0d6;
+  --text: #0b160c; --muted: #526054; --green: #087012; --accent: #087012;
+}
+/* 02. Reset and typography */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.5 var(--font-body); }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--font-heading); }
+h1 { font-size: 64px; line-height: 1.04; }
+h2 { font-size: 30px; line-height: 1.15; }
+h3 { font-size: 21px; line-height: 1.3; }
+p { color: var(--muted); }
+a { color: inherit; }
+button, a { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+svg { width: 24px; height: 24px; flex: none; }
+[hidden] { display: none !important; }
+/* 03. Page and navigation */
+main { width: min(100% - 48px, 1256px); margin: 0 auto; padding: 35px 0 48px; }
+header { display: grid; grid-template-columns: 489px minmax(0, 1fr); gap: 42px; align-items: start; margin-bottom: 28px; }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; margin-top: 7px; padding: 0 24px; border-radius: var(--radius); background: var(--card); font-size: 14px; }
+.brand > span { white-space: nowrap; }
+.dot { color: var(--accent); margin-right: 5px; }
+nav { display: flex; align-items: center; gap: 20px; }
+nav button { border: 0; background: none; color: var(--muted); }
+nav [data-page] { height: 45px; padding: 0 8px; flex: 1; border-bottom: 3px solid var(--line); font-size: 17px; }
+nav [data-page].active { color: var(--text); border-color: var(--green); }
+.theme { display: flex; }
+.theme button { width: 41px; height: 36px; padding: 0; display: grid; place-items: center; border: 1px solid var(--green); color: var(--green); }
+.theme button.on { background: var(--green); color: white; }
+.flag { padding: 0; border: 0; }
+.flag svg { display: block; width: 51px; height: 34px; }
+.flag .br, .pt .flag .us { display: none; }
+.pt .flag .br { display: block; }
+/* 04. Home: introduction */
+.home { display: grid; grid-template-columns: 489px minmax(0, 1fr); gap: 42px; }
+.home h1 { font-size: 63px; line-height: .95; font-weight: 800; letter-spacing: 0; margin-top: 8px; }
+.home h1 small { display: flex; align-items: center; gap: 16px; font-size: 50px; font-weight: 600; }
+.home h1 i { width: 118px; height: 2px; background: var(--green); }
+.home h1 em { font-size: 25px; font-weight: 400; white-space: nowrap; }
+.about { background: var(--card); color: var(--text); border-radius: 10px; padding: 27px 31px; margin: 33px 0 44px; font-size: 19px; line-height: 1.15; min-height: 164px; display: block; }
+.actions { display: flex; gap: 13px; align-items: stretch; height: 53px; }
+/* CTA: medium weight, independent of the general button styles */
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 9px; background: var(--green); color: white; padding: 11px 20px; border-radius: var(--radius); text-decoration: none; font-size: 16px; font-weight: 500; line-height: 1; letter-spacing: 0; }
+.cta:hover { filter: brightness(1.12); }
+.actions .cta { width: 223px; margin-right: auto; padding: 0; }
+.actions .cta svg { width: 20px; height: 20px; }
+.icon { width: 53px; display: grid; place-items: center; background: var(--card); color: var(--muted); border-radius: 5px; text-decoration: none; }
+.icon:hover { color: var(--text); }
+.icon svg { width: 22px; height: 22px; }
+.boxes { 
+  display: flex; 
+  gap: 9px; 
+  height: 121px; 
+  margin-top: 39px;
+}
+
+.box { 
+  width: 135px; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
+  text-align: center; 
+  background: var(--card); 
+  border-radius: 5px; 
+  color: var(--muted); 
+  font-size: 14px; 
+  line-height: 1.2; 
+}
+
+.box b { font-size: 50px; font-weight: 500; color: var(--text); line-height: 1.2; }
+.shortcuts { flex: 1; min-width: 0; display: grid; grid-template-rows: 1fr 1fr; gap: 9px; }
+.shortcuts a { display: flex; justify-content: space-between; align-items: stretch; background: var(--card); border-radius: 5px; overflow: hidden; text-decoration: none; font-size: 18px; font-weight: 500; line-height: 1.3; }
+.shortcuts a > span { align-self: center; padding-left: 13px; }
+.shortcuts small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+.shortcuts svg { width: 41px; height: 100%; padding: 0 9px; background: var(--green); }
+/* 05. Mosaic: two columns, explicit grid areas */
+/* 05. Mosaic */
+
+.mosaic {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 225px 100px 19px 194px;
+
+    gap: 12px;
+}
+
+.tile {
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+}
+
+.tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Foto de perfil */
+
+.tile.profile {
+    grid-area: 1 / 1 / 4 / 2;
+}
+
+.tile.profile img {
+    object-position: top;
+    background: white;
+}
+
+/* Paisagem */
+
+.tile.landscape {
+    grid-area: 4 / 1 / 5 / 2;
+}
+
+/* JadeOn */
+
+.tile.jadeon {
+    grid-area: 1 / 2 / 2 / 3;
+}
+
+/* Spotify */
+
+.tile.spotify {
+    grid-area: 2 / 2 / 3 / 3;
+
+    border-radius: 999px;
+    background: #00d447;
+}
+
+.tile.spotify img {
+    object-fit: contain;
+    padding: 0 28px;
+}
+
+/* Skills */
+
+.skills .sub {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.skills .chips {
+    margin-top: 12px;
+}
+
+.skills .chips + .sub {
+    margin-top: 22px;
+}
+
+/* Código */
+
+.tile.code {
+    grid-area: 3 / 2 / 5 / 3;
+}
+/* 06. Shared inner pages */
+section:not(#home) { padding-bottom: 32px; }
+.intro { max-width: 740px; margin-bottom: 32px; }
+.eyebrow, .tag { color: var(--accent); font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; }
+.eyebrow { margin-bottom: 12px; }
+.intro p { font-size: 19px; margin-top: 14px; }
+.layout, .contact-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(250px, 1fr); gap: 24px; }
+.panel, .project { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 25px; }
+.panel h2, .panel h3 { margin-bottom: 12px; }
+.side { display: grid; gap: 18px; align-content: start; }
+/* Experience timeline */
+
+.timeline {
+    border-left: 2px solid var(--line);
+    margin: 14px 0 0 7px;
+    padding-left: 20px;
+}
+
+.entry {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.entry:last-child {
+    margin-bottom: 0;
+}
+
+.entry::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 6px;
+
+    width: 12px;
+    height: 12px;
+
+    background: var(--green);
+    border: 3px solid var(--card);
+    border-radius: 50%;
+}
+
+.entry h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.entry p {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.entry p + p {
+    margin-top: 6px;
+}
+
+.entry .chips {
+    margin-top: 10px;
+}
+.date { color: var(--accent); font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.sub { 
+  color: var(--muted);
+  font-size: 14px;
+  margin: 3px 0 8px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.chip { border: 1px solid var(--line); color: var(--text); border-radius: 6px; padding: 5px 9px; font-size: 13px; }
+/* 07. Projects */
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.project { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.cover { height: 155px; display: grid; place-items: center; background: linear-gradient(145deg, #173d23, #252e28); color: white; }
+.project:nth-child(2n) .cover { background: linear-gradient(145deg, #293b31, #202b26); }
+.project-body { padding: 20px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
+.project-body .chips { margin-top: auto; }
+.project-body .cta { align-self: start; }
+/* 08. Contact */
+.contact-grid { grid-template-columns: 1.3fr 1fr; }
+.contact-grid .cta { margin-top: 18px; }
+.contact-link { display: flex; align-items: center; gap: 15px; text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin: 12px 0; overflow-wrap: anywhere; }
+.contact-link:hover { border-color: var(--green); }
+.symbol { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 8px; background: #164820; color: #fff; font-weight: 500; }
+.contact-link small { display: block; color: var(--muted); }
+ul { padding-left: 20px; color: var(--muted); }
+li { margin: 6px 0; }
+/* 09. Responsive layout */
+@media (max-width: 1100px) {
+  header { grid-template-columns: 1fr; gap: 16px; }
+  .brand { max-width: 489px; }
+  .home { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .home h1 { font-size: 50px; }
+  .home h1 small { font-size: 36px; gap: 10px; }
+  .home h1 i { width: 60px; }
+  .home h1 em { font-size: 20px; }
+  .actions { gap: 8px; }
+  .actions .cta { width: auto; flex: 1; }
+  .icon { width: 42px; }
+  .boxes { height: auto; flex-wrap: wrap; }
+  .box { flex: 1; min-height: 100px; }
+  .shortcuts { flex-basis: 100%; }
+  .shortcuts a { min-height: 52px; }
+  .mosaic { grid-template-rows: 180px 100px 150px; }
+  .tile.spotify { height: 80px; }
+}
+@media (max-width: 800px) {
+  .home, .layout, .contact-grid { grid-template-columns: 1fr; }
+  .mosaic { grid-template-rows: 225px 131px 194px; }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about { min-height: 0; }
+  .shortcuts { flex-basis: auto; }
+}
+@media (max-width: 540px) {
+  main { width: calc(100% - 32px); padding-top: 18px; }
+  header { margin-bottom: 24px; }
+  .brand { padding: 10px 12px; font-size: 12px; }
+  nav { flex-wrap: wrap; gap: 8px; }
+  nav [data-page] { flex: 1 1 40%; font-size: 15px; }
+  .home h1 { font-size: 46px; }
+  .home h1 small { font-size: 32px; }
+  .home h1 i { width: 42px; }
+  .home h1 em { font-size: 18px; }
+  .about { padding: 20px; margin: 24px 0; font-size: 17px; line-height: 1.4; }
+  .actions { height: 48px; }
+  .actions .cta { font-size: 14px; }
+  .boxes { margin-top: 24px; }
+  .shortcuts { flex-basis: 100%; }
+  .mosaic { grid-template-rows: 130px 75px 110px; gap: 8px; }
+  .tile.spotify { height: 58px; }
+  .tile.spotify img { padding: 0 10px; }
+  .projects { grid-template-columns: 1fr; }
+  .panel { padding: 18px; }
+}

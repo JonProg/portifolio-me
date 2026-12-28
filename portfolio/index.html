@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jonas Henrique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,800;1,400&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<!-- Reusable SVG icons -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="icon-file" viewBox="0 0 24 24"><path fill="currentColor" d="M5 2h9l5 5v15H5zm3 10v2h8v-2zm0 4v2h8v-2z" fill-rule="evenodd"/></symbol>
+  <symbol id="icon-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="icon-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.6-1 1.8-1.9 3.5-1.9 2.7 0 3.7 1.7 3.7 4.6V20H17v-6c0-1.4-.3-2.4-1.7-2.4-1.5 0-1.8 1.1-1.8 2.5V20H10z"/></symbol>
+  <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-4a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></symbol>
+  <symbol id="icon-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M4 20l3-3M17 7l3-3"/></symbol>
+  <symbol id="icon-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11z"/></symbol>
+</svg>
+<main>
+  <header>
+    <div class="brand"><span><span class="dot">•</span><span data-pt="hoje desenvolvedor backend">now backend developer</span></span><span><span class="dot">•</span><span data-pt="futuro engenheiro de software">future software engineer</span></span></div>
+    <nav aria-label="Main navigation">
+      <button data-page="home" data-pt="Início">Home</button>
+      <button data-page="experience" data-pt="Experiência">Experience</button>
+      <button data-page="projects" data-pt="Projetos">Projects</button>
+      <button data-page="contact" data-pt="Contato">Contact</button>
+      <div class="theme" aria-label="Theme"><button data-theme="light" aria-label="Light theme"><svg><use href="#icon-sun"/></svg></button><button data-theme="dark" class="on" aria-label="Dark theme"><svg><use href="#icon-moon"/></svg></button></div>
+      <button class="flag" id="lang" aria-label="Change language"><span class="us"><svg viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#d22" stroke-width="2.2" d="M0 1h30M0 5.5h30M0 10h30M0 14.5h30M0 19h30"/><path fill="#1a47b8" d="M0 0h14v11H0z"/></svg></span><span class="br"><svg viewBox="0 0 30 20"><path fill="#098e16" d="M0 0h30v20H0z"/><path fill="#fd0" d="m15 2 12 8-12 8-12-8z"/><circle cx="15" cy="10" r="4.5" fill="#1a47b8"/></svg></span></button>
+    </nav>
+  </header>
+  <!-- HOME -->
+  <section id="home">
+    <div class="home">
+      <div>
+        <h1><small><span data-pt="Olá, sou">Hi, I'm</span><i></i><em data-pt="moro no Brasil">based in Brazil</em></small>Jonas Henrique</h1>
+        <p class="about" data-pt="Sou um <b>Desenvolvedor Backend</b> apaixonado, focado em criar aplicações escaláveis e APIs confiáveis, trabalhando com tecnologias modernas. Quero me tornar Engenheiro de Software e sigo aprimorando minhas habilidades técnicas.">I am a passionate <b>Backend Developer</b> focused on building scalable applications, reliable APIs, and working with modern technologies, aspiring to become a Software Engineer and continuously improve my technical skills.</p>
+        <div class="actions">
+          <a class="cta" href="assets/cv.pdf" target="_blank" download>
+            <svg>
+              <use href="#icon-file"/>
+            </svg>
+            <span data-pt="BAIXAR CV">DOWNLOAD CV</span>
+          </a>
+          <a class="icon" href="https://github.com/JonProg" target="_blank" aria-label="GitHub"><svg><use href="#icon-github"/></svg></a>
+          <a class="icon" href="https://linkedin.com/in/jonas-henri" target="_blank" aria-label="LinkedIn"><svg><use href="#icon-linkedin"/></svg></a>
+          <a class="icon" href="https://www.instagram.com/jonas.profile/" target="_blank" aria-label="Instagram"><svg><use href="#icon-instagram"/></svg></a><!-- Replace # with your Instagram URL -->
+        </div>
+        <div class="boxes">
+          <div class="box"><b>5</b><span data-pt="Anos de programação">Years of Programming</span></div>
+          <div class="box"><b>21</b><span data-pt="Licenças e certificações">Licenses and Certifications</span></div>
+          <div class="shortcuts">
+            <a href="#projects"><span><small data-pt="Projeto recente">Recent Project</small>CineDirect</span><svg><use href="#icon-arrow"/></svg></a>
+            <a href="#experience"><span><small data-pt="Estudando agora">Studying Now</small>System Design</span><svg><use href="#icon-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="mosaic">
+        <div class="tile profile"><img src="assets/perfil.png" alt="Jonas Henrique"></div>
+        <div class="tile landscape"><img src="assets/paisagem.png" alt="Landscape"></div>
+        <div class="tile jadeon"><img src="assets/jadeon.png" alt="JadeOn GovTech Solutions"></div>
+        <div class="tile spotify"><img src="assets/spotify.png" alt="Spotify"></div>
+        <div class="tile code"><img src="assets/codigo.png" alt="Programming"></div>
+      </div>
+    </div>
+  </section>
+  <!-- EXPERIENCE -->
+  <section id="experience" hidden>
+    <div class="intro"><div class="eyebrow" data-pt="01 / Carreira">01 / Career</div><h1 data-pt="Experiência">Experience</h1><p data-pt="Minha trajetória em desenvolvimento backend, produtos digitais e tecnologia para o setor público.">My professional journey in backend development, digital products and public sector technology.</p></div>
+    <div class="layout">
+      <article class="panel"><h2 data-pt="Experiência profissional">Professional Experience</h2>
+        <div class="timeline">
+          <div class="entry">
+            <div class="date" data-pt="Jan 2025 – Atual">
+              Jan 2025 – Present
+            </div>
+            <h3 data-pt="Fundador e CEO · JadeOn">Founder &amp; CEO · JadeOn</h3>
+            <p data-pt="Lidero uma GovTech focada em modernizar a administração pública. 
+            Sou responsável pela estratégia, arquitetura backend, APIs e integrações de serviços.">
+            Leading a GovTech company focused on modernizing public administration. Responsible<br>for strategy,
+            backend architecture, APIs and service integrations.
+          </p>
+          <p data-pt="Lidero o MuniBot, um assistente de WhatsApp conectado a um painel de
+          análises para a gestão municipal.">
+          Leading MuniBot, a WhatsApp assistant connected to an analytics dashboard<br>for municipal management.
+          </p>
+          <div class="chips"><span class="chip" data-pt="Arquitetura de sistemas">System Architecture</span><span class="chip">Backend</span><span class="chip">GovTech</span></div></div>
+          <div class="entry">
+            <div class="date" data-pt="Projeto de evento">Event project</div>
+            <h3 data-pt="Desenvolvedor Backend · CRENF">Backend Developer · CRENF</h3>
+            <div class="sub" data-pt="Congresso Regional de Enfermagem · Com apoio do COFEN e COREN">
+              Regional Nursing Congress · Supported by COFEN and COREN
+            </div>
+            <p data-pt="Desenvolvi o backend de cadastro por QR Code e controle de acesso, 
+            com validação de presença em tempo real e envio automático de certificados.">
+            Built the QR code registration and access control backend, with real-time attendance 
+            <br>validation and automatic certificate delivery.</p>
+            <div class="chips">
+              <span class="chip">QR Code</span>
+              <span class="chip">Backend</span>
+              <span class="chip" data-pt="Automação de e-mail">
+                Email Automation
+              </span>
+            </div>
+          </div>
+          <div class="entry">
+            <div class="date" data-pt="Jan 2024 – Jul 2024">
+              Jan 2024 – Jul 2024
+            </div>
+            <h3 data-pt="Designer gráfico">Graphic Designer</h3>
+            <p data-pt="Colaborei com uma equipe multidisciplinar na criação de soluções digitais, aplicando Design Thinking e conciliando essa atuação com o desenvolvimento backend.">
+                Collaborated with a multidisciplinary team to create digital solutions,
+                applying Design<br> Thinking while continuing to develop backend applications.
+            </p>
+          </div>
+          <div class="entry">
+            <div class="date" data-pt="Jan 2023 – Dez 2023">Jan 2023 – Dec 2023</div>
+            <h3 data-pt="Desenvolvedor e designer freelancer">Freelance Developer &amp; Designer</h3>
+            <p data-pt="Desenvolvi APIs REST em Python, integrações com banco de dados e projetos
+            pessoais com Git, além de design gráfico e conserto de notebooks.">
+            Developed Python REST APIs, database integrations and personal projects using Git,<br>
+            alongside graphic design and notebook repair.</p>
+          </div>
+        </div>
+      </article>
+      <aside class="side">
+        <div class="panel">
+          <h2 data-pt="Formação">Education</h2>
+          <h3 data-pt="Técnico em Informática">IT Technician</h3>
+          <p data-pt="Ensino médio técnico · IFPB">Technical High School · IFPB</p>
+          <div class="date">2022</div>
+        </div>
+        <div class="panel skills">
+          <h2 data-pt="Habilidades">Skills</h2>
+
+          <div class="sub" data-pt="Linguagens">
+            Languages
+          </div>
+          <div class="chips">
+            <span class="chip">TypeScript</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Python</span>
+          </div>
+
+          <div class="sub" data-pt="Backend e dados">
+            Backend &amp; Data
+          </div>
+          <div class="chips">
+            <span class="chip">Node.js</span>
+            <span class="chip">Fastify</span>
+            <span class="chip">Django</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">Prisma</span>
+            <span class="chip">Docker</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 data-pt="Certificações">Certifications</h2>
+          <ul>
+            <li>AWS Cloud Practitioner Essentials</li>
+            <li>AWS Cloud Fundamentals — TIDWIT</li>
+            <li>RabbitMQ Training — CloudAMQP</li>
+            <li>Santander Tech+ — Backend</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <!-- PROJECTS -->
+  <section id="projects" hidden>
+    <div class="intro">
+      <div class="eyebrow" data-pt="02 / Portfólio">02 / Portfolio</div>
+      <h1 data-pt="Projetos">Projects</h1>
+      <p data-pt="Uma seleção de projetos backend e full-stack criados para resolver problemas reais.">
+        A selection of backend and full-stack projects built to solve real problems.</p>
+      </div>
+    <div class="projects">
+      <article class="project">
+        <div class="cover">
+          <h2>MuniBot</h2>
+        </div>
+        <div class="project-body">
+          <div class="tag" data-pt="Destaque · GovTech">
+            Featured · GovTech
+          </div>
+          <h3>MuniBot</h3>
+          <p data-pt="Assistente de WhatsApp para informações municipais, com painel
+          administrativo e análises para a gestão pública.">
+          A WhatsApp assistant for municipal information, with an administrative dashboard
+          and analytics for public management.</p>
+          <div class="chips">
+            <span class="chip">TypeScript</span>
+            <span class="chip">Fastify</span>
+            <span class="chip">Prisma</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">Next.js</span>
+          </div>
+        </div>
+      </article>
+      <article class="project"><div class="cover"><h2>CRENF</h2></div><div class="project-body"><div class="tag" data-pt="Caso real · Gestão de eventos">Real-world · Event Management</div><h3>CRENF</h3><p data-pt="Cadastro por QR Code, validação de acesso em tempo real e envio automático de certificados no Congresso Regional de Enfermagem. Reduziu em mais de 60% o tempo de cadastro e confirmação de presença.">QR code registration, real-time access validation and automatic certificate delivery for the Regional Nursing Congress. Reduced registration and attendance confirmation time by over 60%.</p><div class="chips"><span class="chip">Backend</span><span class="chip">QR Code</span><span class="chip" data-pt="Automação de e-mail">Email Automation</span></div></div></article>
+      <article class="project"><div class="cover"><h2>ProCorte</h2></div><div class="project-body"><div class="tag" data-pt="SaaS · Agendamentos">SaaS · Scheduling</div><h3>ProCorte</h3><p data-pt="Plataforma de agendamento e gestão para barbearias, com notificações automáticas aos clientes.">A barbershop scheduling and management platform with automated customer notifications.</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">NestJS</span><span class="chip">Next.js</span><span class="chip">Prisma</span></div></div></article>
+      <article class="project"><div class="cover"><h2>Creator</h2></div><div class="project-body"><div class="tag" data-pt="Aplicativo desktop">Desktop Application</div><h3>Creator</h3><p data-pt="Aplicativo desktop que automatiza a criação de várias versões de uma prova a partir de uma única base, reduzindo o trabalho manual.">A desktop application that automates the creation of multiple exam versions from a single base exam, reducing manual work.</p><div class="chips"><span class="chip">Python</span><span class="chip">PyQt5</span><span class="chip">PDF</span></div><a class="cta" href="https://github.com/JonProg/Creator" data-pt="Ver no GitHub ↗">View on GitHub ↗</a></div></article>
+      <article class="project"><div class="cover"><h2>API Library</h2></div><div class="project-body"><div class="tag">REST API</div><h3>API Library</h3><p data-pt="API REST de gestão de biblioteca com autenticação JWT, refresh tokens e documentação interativa no Swagger.">Library management REST API with JWT authentication, refresh tokens and interactive Swagger documentation.</p><div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">Docker</span><span class="chip">PostgreSQL</span></div></div></article>
+      <article class="project"><div class="cover"><h2>CineDirect</h2></div><div class="project-body"><div class="tag">Full-stack</div><h3>CineDirect</h3><p data-pt="Plataforma para descobrir filmes, com React, Express, integração com o TMDb e busca de links.">Movie discovery platform with React, Express, TMDb integration and movie link search.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">Express</span><span class="chip">React</span><span class="chip">TMDb</span></div></div></article>
+    </div>
+  </section>
+  <!-- CONTACT -->
+  <section id="contact" hidden>
+    <div class="intro"><div class="eyebrow" data-pt="03 / Fale comigo">03 / Get in touch</div><h1 data-pt="Contato">Contact</h1><p data-pt="Vamos conversar e construir algo relevante.">Let's connect and build something meaningful.</p></div>
+    <div class="contact-grid">
+      <article class="panel"><h2 data-pt="Vamos conversar">Let's talk</h2><p data-pt="Estou aberto a oportunidades em desenvolvimento backend, colaborações e conversas sobre engenharia de software.">I'm open to backend development opportunities, collaborations and conversations about software engineering.</p><a class="cta" href="mailto:jonashenri.aquino@gmail.com" data-pt="Enviar e-mail ↗">Send an email ↗</a>
+        <div style="margin-top:24px"><a class="contact-link" href="mailto:jonashenri.aquino@gmail.com"><span class="symbol">@</span><span><small>Email</small>jonashenri.aquino@gmail.com</span></a><a class="contact-link" href="https://linkedin.com/in/jonas-henri" target="_blank" rel="noopener"><span class="symbol">in</span><span><small>LinkedIn</small>linkedin.com/in/jonas-henri</span></a><a class="contact-link" href="https://github.com/JonProg" target="_blank" rel="noopener"><span class="symbol">&lt;/&gt;</span><span><small>GitHub</small>github.com/JonProg</span></a></div>
+      </article>
+      <aside class="side"><div class="panel"><h2 data-pt="Localização">Location</h2><h3>Juru, Paraíba</h3><p data-pt="Brasil">Brazil</p></div><div class="panel"><h2 data-pt="Idiomas">Languages</h2><div class="sub" data-pt="Português · Nativo">Portuguese · Native</div><div class="sub" data-pt="Inglês · Intermediário">English · Intermediate</div></div><div class="panel"><h2 data-pt="Áreas de interesse">Areas of interest</h2><div class="chips"><span class="chip" data-pt="Desenvolvimento backend">Backend Development</span><span class="chip" data-pt="Engenharia de software">Software Engineering</span><span class="chip" data-pt="Computação em nuvem">Cloud Computing</span></div></div></aside>
+    </div>
+  </section>
+</main>
+</body>
+</html>
