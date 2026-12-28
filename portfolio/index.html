@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,800;1,400&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
 <!-- Reusable SVG icons -->
@@ -23,14 +22,18 @@
 </svg>
 <main>
   <header>
-    <div class="brand"><span><span class="dot">•</span><span data-pt="hoje desenvolvedor backend">now backend developer</span></span><span><span class="dot">•</span><span data-pt="futuro engenheiro de software">future software engineer</span></span></div>
+    <div class="brand">
+      <span>
+        <span class="dot">•</span><span data-pt="hoje desenvolvedor backend">now backend developer</span></span><span><span class="dot">•</span><span data-pt="futuro engenheiro de software">future software engineer</span></span></div>
     <nav aria-label="Main navigation">
       <button data-page="home" data-pt="Início">Home</button>
       <button data-page="experience" data-pt="Experiência">Experience</button>
       <button data-page="projects" data-pt="Projetos">Projects</button>
       <button data-page="contact" data-pt="Contato">Contact</button>
       <div class="theme" aria-label="Theme"><button data-theme="light" aria-label="Light theme"><svg><use href="#icon-sun"/></svg></button><button data-theme="dark" class="on" aria-label="Dark theme"><svg><use href="#icon-moon"/></svg></button></div>
-      <button class="flag" id="lang" aria-label="Change language"><span class="us"><svg viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#d22" stroke-width="2.2" d="M0 1h30M0 5.5h30M0 10h30M0 14.5h30M0 19h30"/><path fill="#1a47b8" d="M0 0h14v11H0z"/></svg></span><span class="br"><svg viewBox="0 0 30 20"><path fill="#098e16" d="M0 0h30v20H0z"/><path fill="#fd0" d="m15 2 12 8-12 8-12-8z"/><circle cx="15" cy="10" r="4.5" fill="#1a47b8"/></svg></span></button>
+      <button class="flag" id="lang" aria-label="Change language">
+        <span class="us">
+          <svg viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#d22" stroke-width="2.2" d="M0 1h30M0 5.5h30M0 10h30M0 14.5h30M0 19h30"/><path fill="#1a47b8" d="M0 0h14v11H0z"/></svg></span><span class="br"><svg viewBox="0 0 30 20"><path fill="#098e16" d="M0 0h30v20H0z"/><path fill="#fd0" d="m15 2 12 8-12 8-12-8z"/><circle cx="15" cy="10" r="4.5" fill="#1a47b8"/></svg></span></button>
     </nav>
   </header>
   <!-- HOME -->
@@ -100,7 +103,7 @@
           <div class="chips"><span class="chip" data-pt="Arquitetura de sistemas">System Architecture</span><span class="chip">Backend</span><span class="chip">GovTech</span></div></div>
           <div class="entry">
             <div class="date" data-pt="Projeto de evento">Event project</div>
-            <h3 data-pt="Desenvolvedor Backend · CRENF">Backend Developer · CRENF</h3>
+            <h3 data-pt="Desenvolvedor Backend · CREDEN">Backend Developer · CREDEN</h3>
             <div class="sub" data-pt="Congresso Regional de Enfermagem · Com apoio do COFEN e COREN">
               Regional Nursing Congress · Supported by COFEN and COREN
             </div>
@@ -183,27 +186,48 @@
     </div>
   </section>
   <!-- PROJECTS -->
-  <section id="projects" hidden>
-    <div class="intro">
-      <div class="eyebrow" data-pt="02 / Portfólio">02 / Portfolio</div>
-      <h1 data-pt="Projetos">Projects</h1>
-      <p data-pt="Uma seleção de projetos backend e full-stack criados para resolver problemas reais.">
-        A selection of backend and full-stack projects built to solve real problems.</p>
-      </div>
-    <div class="projects">
+<section id="projects" hidden>
+  <div class="intro">
+    <div class="eyebrow" data-pt="02 / Portfólio">
+      02 / Portfolio
+    </div>
+
+    <h1 data-pt="Projetos">Projects</h1>
+
+    <p data-pt="Uma seleção de projetos backend e full-stack criados para resolver problemas reais.">
+      A selection of backend and full-stack projects
+      built to solve real problems.
+    </p>
+  </div>
+
+  <div class="projects">
+
+    <!-- MUNIBOT -->
+    <a href="https://www.instagram.com/munibot.br/"
+      class="project-link"
+      target="_blank"
+      rel="noopener noreferrer">
+
       <article class="project">
         <div class="cover">
-          <h2>MuniBot</h2>
+          <img src="./assets/projects/munibot.webp"
+            alt="MuniBot Dashboard">
+          <span class="project-arrow">↗</span>
         </div>
+
         <div class="project-body">
           <div class="tag" data-pt="Destaque · GovTech">
             Featured · GovTech
           </div>
+
           <h3>MuniBot</h3>
-          <p data-pt="Assistente de WhatsApp para informações municipais, com painel
-          administrativo e análises para a gestão pública.">
-          A WhatsApp assistant for municipal information, with an administrative dashboard
-          and analytics for public management.</p>
+
+          <p data-pt="Assistente de WhatsApp para informações municipais, com painel administrativo e
+          análises para a gestão pública.">
+            A WhatsApp assistant for municipal information,
+            with an administrative dashboard and analytics.
+          </p>
+
           <div class="chips">
             <span class="chip">TypeScript</span>
             <span class="chip">Fastify</span>
@@ -213,13 +237,114 @@
           </div>
         </div>
       </article>
-      <article class="project"><div class="cover"><h2>CRENF</h2></div><div class="project-body"><div class="tag" data-pt="Caso real · Gestão de eventos">Real-world · Event Management</div><h3>CRENF</h3><p data-pt="Cadastro por QR Code, validação de acesso em tempo real e envio automático de certificados no Congresso Regional de Enfermagem. Reduziu em mais de 60% o tempo de cadastro e confirmação de presença.">QR code registration, real-time access validation and automatic certificate delivery for the Regional Nursing Congress. Reduced registration and attendance confirmation time by over 60%.</p><div class="chips"><span class="chip">Backend</span><span class="chip">QR Code</span><span class="chip" data-pt="Automação de e-mail">Email Automation</span></div></div></article>
-      <article class="project"><div class="cover"><h2>ProCorte</h2></div><div class="project-body"><div class="tag" data-pt="SaaS · Agendamentos">SaaS · Scheduling</div><h3>ProCorte</h3><p data-pt="Plataforma de agendamento e gestão para barbearias, com notificações automáticas aos clientes.">A barbershop scheduling and management platform with automated customer notifications.</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">NestJS</span><span class="chip">Next.js</span><span class="chip">Prisma</span></div></div></article>
-      <article class="project"><div class="cover"><h2>Creator</h2></div><div class="project-body"><div class="tag" data-pt="Aplicativo desktop">Desktop Application</div><h3>Creator</h3><p data-pt="Aplicativo desktop que automatiza a criação de várias versões de uma prova a partir de uma única base, reduzindo o trabalho manual.">A desktop application that automates the creation of multiple exam versions from a single base exam, reducing manual work.</p><div class="chips"><span class="chip">Python</span><span class="chip">PyQt5</span><span class="chip">PDF</span></div><a class="cta" href="https://github.com/JonProg/Creator" data-pt="Ver no GitHub ↗">View on GitHub ↗</a></div></article>
-      <article class="project"><div class="cover"><h2>API Library</h2></div><div class="project-body"><div class="tag">REST API</div><h3>API Library</h3><p data-pt="API REST de gestão de biblioteca com autenticação JWT, refresh tokens e documentação interativa no Swagger.">Library management REST API with JWT authentication, refresh tokens and interactive Swagger documentation.</p><div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">Docker</span><span class="chip">PostgreSQL</span></div></div></article>
-      <article class="project"><div class="cover"><h2>CineDirect</h2></div><div class="project-body"><div class="tag">Full-stack</div><h3>CineDirect</h3><p data-pt="Plataforma para descobrir filmes, com React, Express, integração com o TMDb e busca de links.">Movie discovery platform with React, Express, TMDb integration and movie link search.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">Express</span><span class="chip">React</span><span class="chip">TMDb</span></div></div></article>
-    </div>
-  </section>
+    </a>
+
+    <!-- CREDEN -->
+    <a href="LINK_DO_CREDEN"
+       class="project-link"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      <article class="project">
+        <div class="cover">
+          <img src="./assets/projects/creden.webp"
+               alt="Sistema CREDEN">
+          <span class="project-arrow">↗</span>
+        </div>
+
+        <div class="project-body">
+          <div class="tag" data-pt="Caso real · Gestão de eventos">
+            Real-world · Event Management
+          </div>
+
+          <h3>CREDEN</h3>
+
+          <p data-pt="Cadastro por QR Code, validação de acesso em tempo real e envio automático de certificados.">
+            QR code registration, real-time access validation
+            and automatic certificate delivery.
+          </p>
+
+          <div class="chips">
+            <span class="chip">Backend</span>
+            <span class="chip">QR Code</span>
+            <span class="chip" data-pt="Automação de e-mail">
+              Email Automation
+            </span>
+          </div>
+        </div>
+      </article>
+    </a>
+
+    <!-- PROCORTE -->
+    <a href="https://github.com/JonProg/procorte-dash"
+       class="project-link"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      <article class="project">
+        <div class="cover">
+          <img src="./assets/projects/procorte.webp"
+               alt="ProCorte Dashboard">
+          <span class="project-arrow">↗</span>
+        </div>
+
+        <div class="project-body">
+          <div class="tag" data-pt="SaaS · Agendamentos">
+            SaaS · Scheduling
+          </div>
+
+          <h3>ProCorte</h3>
+
+          <p data-pt="Plataforma de agendamento e gestão para barbearias, com notificações automáticas aos clientes.">
+            A barbershop scheduling and management platform
+            with automated customer notifications.
+          </p>
+
+          <div class="chips">
+            <span class="chip">TypeScript</span>
+            <span class="chip">NestJS</span>
+            <span class="chip">Next.js</span>
+            <span class="chip">Prisma</span>
+          </div>
+        </div>
+      </article>
+    </a>
+
+    <!-- CINEDIRECT -->
+    <a href="https://cinedirect.netlify.app/"
+       class="project-link"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      <article class="project">
+        <div class="cover">
+          <img src="./assets/projects/cinedirect.webp"
+              alt="CineDirect platform">
+          <span class="project-arrow">↗</span>
+        </div>
+
+        <div class="project-body">
+          <div class="tag">Full-stack</div>
+
+          <h3>CineDirect</h3>
+
+          <p data-pt="Plataforma para descobrir filmes, com React, Express, integração com o TMDb e busca de links.">
+            Movie discovery platform with React, Express,
+            TMDb integration and movie link search.
+          </p>
+
+          <div class="chips">
+            <span class="chip">JavaScript</span>
+            <span class="chip">Express</span>
+            <span class="chip">React</span>
+            <span class="chip">TMDb</span>
+          </div>
+        </div>
+      </article>
+    </a>
+
+  </div>
+</section>
   <!-- CONTACT -->
   <section id="contact" hidden>
     <div class="intro"><div class="eyebrow" data-pt="03 / Fale comigo">03 / Get in touch</div><h1 data-pt="Contato">Contact</h1><p data-pt="Vamos conversar e construir algo relevante.">Let's connect and build something meaningful.</p></div>
@@ -231,5 +356,8 @@
     </div>
   </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="animations.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

@@ -1,18 +1,43 @@
 // Navigation: each section is identified by its URL hash.
-const pages = document.querySelectorAll('main section');
-const tabs = document.querySelectorAll('[data-page]');
+const pages = document.querySelectorAll("main section");
+const tabs = document.querySelectorAll("[data-page]");
 
 function showPage() {
-  const requested = location.hash.slice(1) || 'home';
-  const id = [...pages].some(page => page.id === requested) ? requested : 'home';
-  pages.forEach(page => { page.hidden = page.id !== id; });
+  const requested = location.hash.slice(1) || "home";
+
+  const id = [...pages].some(page => page.id === requested)
+    ? requested
+    : "home";
+
+  pages.forEach(page => {
+    page.hidden = page.id !== id;
+  });
+
   tabs.forEach(tab => {
     const active = tab.dataset.page === id;
-    tab.classList.toggle('active', active);
-    if (active) tab.setAttribute('aria-current', 'page');
-    else tab.removeAttribute('aria-current');
+
+    tab.classList.toggle("active", active);
+
+    if (active) {
+      tab.setAttribute("aria-current", "page");
+    } else {
+      tab.removeAttribute("aria-current");
+    }
   });
+
+  // Reinicia a animação da página atual
+  animatePage(id);
 }
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    location.hash = tab.dataset.page;
+  });
+});
+
+window.addEventListener("hashchange", showPage);
+
+showPage();
 
 tabs.forEach(tab => {
   tab.addEventListener('click', () => { location.hash = tab.dataset.page; });
